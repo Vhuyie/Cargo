@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalahari Bulk Couriers</title>
+
+<style>
+    /*Logo*/
+    .logo img {
+  width: 110px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid red;
+  object-fit: cover;
+}
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000;
+  color: #fff;
+}
+
+/* NAVBAR */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 8%;
+  background: #000;
+  border-bottom: 2px solid red;
+}
+
+/*.logo {
+  color: red;
+  font-size: 28px;
+  font-weight: bold;
+}
+*/
+nav a {
+  color: white;
+  margin-left: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: red;
+}
+
+/* HERO SECTION */
+.hero {
+  height: 100vh;
+  background: url("img_up_tr_modes_truck.jpg") center/cover no-repeat fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.6);
+  z-index:1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 55px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: red;
+}
+
+.hero p {
+  color: #ccc;
+  margin-bottom: 30px;
+  font-size: 18px;
+}
+
+.btn {
+  padding: 15px 35px;
+  background: red;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #cc0000;
+  transform: scale(1.05);
+}
+
+/* BACKGROUND SECTION */
+.background-section {
+  background: url("https://images.unsplash.com/photo-1519003722824-194d4455a60c") center/cover no-repeat fixed;
+  position: relative;
+}
+
+.background-section::before {
+  content: "";
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.75), rgba(0,0,0,0.9));
+  z-index: 0;
+}
+
+.background-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* SERVICES */
+.services {
+  padding: 100px 8%;
+  text-align: center;
+  background: transparent;
+}
+
+.services h2 {
+  font-size: 40px;
+  margin-bottom: 60px;
+  color: red;
+}
+
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.service-box {
+  background: #000;
+  padding: 40px 20px;
+  border-radius: 12px;
+  border: 2px solid red;
+  transition: .4s;
+}
+
+.service-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 15px red;
+}
+
+.service-box h3 {
+  margin-bottom: 15px;
+}
+
+/* ABOUT */
+.about {
+  padding: 100px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  background: transparent;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.about h2 {
+  color: red;
+  margin-bottom: 20px;
+}
+
+/* STATS */
+.stats {
+  padding: 80px 8%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  text-align: center;
+  gap: 30px;
+  background: transparent;
+}
+
+.stat h3 {
+  font-size: 45px;
+  color: red;
+}
+
+.stat p {
+  color: #aaa;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  padding: 100px 8%;
+  text-align: center;
+  background: transparent;
+}
+
+.testimonials h2 {
+  font-size: 40px;
+  color: red;
+  margin-bottom: 60px;
+}
+
+.testimonial-slider {
+  max-width: 700px;
+  margin: auto;
+}
+
+.testimonial-slide {
+  display: none;
+  background: #000;
+  border: 2px solid red;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.testimonial-slide.active {
+  display: block;
+}
+
+.testimonial-slide p {
+  color: #ccc;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.testimonial-slide h4 {
+  color: red;
+}
+
+
+
+/* FOOTER */
+footer {
+  background: #000;
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  border-top: 2px solid red;
+}
+
+
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about {
+    grid-template-columns:1fr;
+  }
+  .hero h1 {
+    font-size:40px;
+  }
+}
+
+
+
+/* CONTACT SECTION */
+.contact{
+  padding:100px 8%;
+  background:transparent;
+}
+
+.contact h2{
+  text-align:center;
+  margin-bottom:40px;
+  color:red;
+}
+
+/* CONTACT INFO */
+.contact-info{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin-bottom:40px;
+  flex-wrap:wrap;
+}
+
+.info-box{
+  background:#000;
+  border:2px solid red;
+  padding:20px 30px;
+  border-radius:10px;
+  text-align:center;
+  min-width:200px;
+}
+
+.info-box h3{
+  color:red;
+  margin-bottom:10px;
+}
+
+/* FORM + MAP GRID */
+.contact-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  max-width:1000px;
+  margin:auto;
+}
+
+/* CONTACT FORM */
+.contact form{
+  display:flex;
+  flex-direction:column;
+}
+
+.contact form input,
+.contact form textarea{
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid red;
+  background:#000;
+  color:white;
+  border-radius:6px;
+}
+
+.contact form button{
+  padding:15px;
+  background:red;
+  border:none;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+.contact form button:hover{
+  background:#cc0000;
+}
+
+/* MAP */
+.map{
+  border:2px solid red;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+.contact-container{
+  grid-template-columns:1fr;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+  <div class="logo">
+    <img src="logo.jpeg" alt="RedLine Logo"></div>
+<nav>
+  <a href="#">Home</a>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Fast & Reliable <span>Logistics</span></h1>
+    <p>Delivering goods across the world with precision, speed, and safety.</p>
+    <p><b>Confidence in Motion</b></p>
+    <a href="#contact" class="btn">Get a Quote</a>
+  </div>
+</section>
+
+<div class="background-section">
+
+<section class="services" id="services">
+<h2>Our Services</h2>
+<div class="service-container">
+  
+  <div class="service-box">
+    <h3>Containerized Cargo Transport</h3>
+    <p>Secure and fast road freight solutions across multiple regions.</p>
+  </div>
+
+  <div class="service-box">
+    <h3>Transparent Communication</h3>
+    <p>Safe and modern storage facilities for your valuable goods.</p>
+  </div>
+
+  <div class="service-box">
+    <h3>Cross-City Transport</h3>
+    <p>International shipping services with full tracking.</p>
+  </div>
+
+  <div class="service-box">
+    <h3>Point to Point Logistics</h3>
+    <p>Smart supply chain management for large businesses.</p>
+  </div>
+
+    <div class="service-box">
+    <h3>Refrigerated Transport</h3>
+    <p>Temperature-controlled logistics ensuring freshness and quality for perishable goods.</p>
+  </div>
+
+    <div class="service-box">
+    <h3>Reliable Delivery</h3>
+    <p>On-time, secure distribution with real-time tracking for complete peace of mind.</p>
+  </div>
+</div>
+</section>
+
+<section class="about" id="about">
+<img src="KFT Truck.jpg" alt="Cargo Transport">
+<div>
+<h2>About Our Company</h2>
+<p>Kalahari Bulk Couriers is a leading transportation and supply chain company delivering reliable logistics solutions worldwide.</p>
+<br>
+<p>With advanced technology, modern vehicles, and professional staff, we guarantee fast and secure deliveries every time.</p>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat">
+<h3 class="counter" data-target="1200">0</h3>
+<p>Deliveries</p>
+</div>
+<div class="stat">
+<h3 class="counter" data-target="50">0</h3>
+<p>Countries</p>
+</div>
+<div class="stat">
+<h3 class="counter" data-target="98">0</h3>
+<p>% Satisfaction</p>
+</div>
+<div class="stat">
+<h3 class="counter" data-target="15">0</h3>
+<p>Years Experience</p>
+</div>
+</section>
+
+<section class="testimonials" id="testimonials">
+<h2>What Our Clients Say</h2>
+<div class="testimonial-slider">
+<div class="testimonial-slide active">
+<p>"RedLine Logistics made shipping our products so easy."</p>
+<h4>- John Smith</h4>
+</div>
+<div class="testimonial-slide">
+<p>"Reliable, fast, and excellent customer service."</p>
+<h4>- Sarah Lee</h4>
+</div>
+<div class="testimonial-slide">
+<p>"Our go-to logistics partner."</p>
+<h4>- Michael Brown</h4>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+
+<!-- CONTACT INFO -->
+<div class="contact-info">
+  <div class="info-box">
+    <h3>📍 Address</h3>
+    <p>Kalahari Bulk Carriers<br>
+    28 Losack Avenue Epping 2<br>
+    7475 Cape Town</p>
+  </div>
+
+  <div class="info-box">
+    <h3>📧 Email</h3>
+    <p>info@khbc.co.za</p>
+  </div>
+
+  <div class="info-box">
+    <h3>📞 Phone</h3>
+    <p>(021) 591-0531</p>
+  </div>
+</div>
+
+<!-- FORM + MAP -->
+<div class="contact-container">
+
+<form id="contactForm">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Email Address" required>
+<textarea rows="5" placeholder="Message" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+
+<div class="map">
+<iframe 
+src="https://www.google.com/maps?q=Pretoria,South%20Africa&output=embed"
+width="100%" 
+height="350"
+style="border:0;"
+loading="lazy">
+</iframe>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Kalahari Bulk Couriers. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script>
+/* COUNTER */
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter => {
+  const update = () => {
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const inc = target / 200;
+    if(count < target){
+      counter.innerText = Math.ceil(count + inc);
+      setTimeout(update,10);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  update();
+});
+
+/* TESTIMONIAL SLIDER */
+let slideIndex = 0;
+const slides = document.querySelectorAll('.testimonial-slide');
+function showSlides(){
+  slides.forEach(slide => slide.classList.remove('active'));
+  slides[slideIndex].classList.add('active');
+  slideIndex = (slideIndex + 1) % slides.length;
+  setTimeout(showSlides,4000);
+}
+showSlides();
+
+/* CONTACT FORM */
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  alert("Thank you! Your message has been sent.");
+  this.reset();
+});
+</script>
+
+</body>
+</html>
